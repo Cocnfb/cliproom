@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="Cliproom — студия коротких видео. Загружайте записи стримов, находите яркие реакции и скачивайте готовые MP4.">
+  <title>Cliproom — из стрима в ленту</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true"><defs>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16m10-16v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1 .8-1.7 1.2-1.7 2.7m0 3h.01"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m14 2-11 12h8l-1 8 11-12h-8z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </defs></svg>
+  <a class="skip-link" href="#main">Перейти к студии</a>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Cliproom — главная"><img src="/favicon.svg" alt="" width="36" height="36"><span>cliproom<span class="brand-dot">.</span></span></a>
+    <div class="workspace-label">ТВОЯ МОНТАЖНАЯ</div>
+    <nav class="nav" aria-label="Основная навигация">
+      <button class="nav-item active" data-view="studio" aria-current="page"><svg><use href="#i-grid"/></svg>Студия<span class="nav-plus">+</span></button>
+      <button class="nav-item" data-view="projects"><svg><use href="#i-film"/></svg>Мои проекты<span id="project-count" class="counter">0</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="creator-note"><span class="note-star">✳</span><p>Меньше таймлайна.<br><strong>Больше контента.</strong></p><button id="plans-button">О подписке <span>↗</span></button></div>
+      <button id="guide-button" class="nav-item"><svg><use href="#i-help"/></svg>Как это работает</button>
+      <div class="local-status"><span></span>Локальная версия <span class="version">v0.1</span></div>
+    </div>
+  </aside>
+  <div class="page">
+    <header class="topbar"><div><span class="breadcrumb">Рабочая студия</span><span class="breadcrumb-divider">/</span><span id="page-label">Новый проект</span></div><span class="topbar-note"><span class="status-dot"></span>Для тех, кто делает контент</span><div class="mobile-actions"><button id="mobile-guide" aria-label="Как это работает"><svg><use href="#i-help"/></svg></button><button id="mobile-plans">Подписка ↗</button></div></header>
+    <main id="main">
+      <section id="studio-view">
+        <div class="intro"><div><p class="eyebrow"><span class="tiny-spark">✳</span> ДЛИННЫЙ СТРИМ. КОРОТКИЙ ПУТЬ В ЛЕНТУ.</p><h1>Из стрима —<br><span>в ленту.</span></h1><p class="intro-copy">Лови реакции, а не таймкоды.<br>Загрузи запись и получи короткие клипы для своей ленты.</p></div><div class="format-note"><div class="format-pictures"><span class="little-frame horizontal"></span><span class="format-arrow">↗</span><span class="little-frame vertical"><svg><use href="#i-play"/></svg></span></div><span>Одна запись.<br>Новая жизнь в 9:16.</span></div></div>
+        <div class="studio-grid">
+          <section class="editor-panel" aria-labelledby="upload-title">
+            <div class="panel-heading"><h2 id="upload-title">Создать клипы</h2><span class="file-types">MP4 · MOV · MKV · WEBM</span></div>
+            <form id="clip-form">
+              <fieldset id="editor-fields">
+                <input id="file-input" type="file" accept="video/*,.mkv" class="visually-hidden">
+                <label id="dropzone" class="dropzone" for="file-input" tabindex="0" role="button" aria-label="Выбрать видео для нарезки">
+                  <span class="upload-art"><span class="upload-art-back"></span><span class="upload-art-front"><svg><use href="#i-upload"/></svg></span></span>
+                  <strong id="upload-label">Перетащи сюда свой стрим</strong>
+                  <span id="upload-description">или <span class="upload-link">выбери видео на компьютере</span></span>
+                  <span class="upload-limit">До 4 ГБ · от 3 секунд до 4 часов</span>
+                </label>
+                <div id="selected-file" class="selected-file" hidden><svg><use href="#i-film"/></svg><span id="file-name"></span><span id="file-size"></span><button id="remove-file" type="button" aria-label="Убрать выбранный файл">×</button></div>
+                <div class="settings">
+                  <div class="setting"><label for="duration">Длина клипа</label><select id="duration"><option value="15">15 секунд</option><option value="30" selected>30 секунд</option><option value="60">60 секунд</option></select></div>
+                  <div class="setting"><label for="count">Количество</label><select id="count"><option value="1">1 клип</option><option value="3" selected>3 клипа</option><option value="5">5 клипов</option><option value="10">10 клипов</option></select></div>
+                </div>
+                <div class="format-field"><span class="field-label">Формат кадра</span><div class="format-options"><label><input type="radio" name="format" value="portrait" checked><span><span class="ratio-icon portrait"></span><strong>9:16</strong><small>Reels, Shorts, TikTok</small><span class="radio-dot"></span></span></label><label><input type="radio" name="format" value="landscape"><span><span class="ratio-icon landscape"></span><strong>16:9</strong><small>YouTube</small><span class="radio-dot"></span></span></label></div></div>
+                <button class="primary-button" id="submit-button" type="submit"><svg><use href="#i-bolt"/></svg><span>Создать клипы</span><svg class="button-arrow"><use href="#i-arrow"/></svg></button>
+              </fieldset>
+              <p id="form-error" class="error-message" role="alert" hidden></p>
+            </form>
+            <p class="processing-note"><span class="privacy-dot"></span>Видео обрабатывается на этом компьютере</p>
+          </section>
+          <aside class="preview-panel" aria-label="Предпросмотр формата">
+            <div class="preview-heading"><span class="preview-dot"></span>ТВОЙ СЛЕДУЮЩИЙ КЛИП<span>↗</span></div>
+            <div class="preview-stage"><div class="preview-grid"></div><div class="ghost-card ghost-one"></div><div class="ghost-card ghost-two"></div><div id="preview-frame" class="preview-frame"><div id="empty-preview" class="empty-preview"><div class="preview-crosshair"></div><span class="preview-play"><svg><use href="#i-play"/></svg></span><span class="preview-caption">Тот самый<br><em>момент.</em></span><div class="mini-wave" aria-hidden="true"></div><span class="preview-time">ТВОЙ СТРИМ → ТВОЙ КЛИП</span></div><video id="source-preview" playsinline controls preload="metadata" hidden></video><span id="aspect-tag" class="aspect-tag">9:16</span></div><span class="frame-caption">Твой контент — в центре кадра.</span></div>
+            <div class="preview-footer"><span class="check-circle">✓</span><p><strong>Весь кадр останется на месте</strong><br>Вертикальный фон заполним размытием.</p></div>
+          </aside>
+        </div>
+        <div class="method-note"><span class="method-icon">⌁</span><p><strong>Как выбираются моменты?</strong> По пикам громкости: смех, крики и яркие реакции. Без звука — равномерно по записи. Смысл речи пока не анализируется.</p><button class="text-button" id="method-button">Подробнее ↗</button></div>
+        <section id="processing" class="processing-panel" aria-labelledby="processing-title" hidden><div class="progress-heading"><div><p class="eyebrow">ПРОЕКТ В РАБОТЕ</p><h2 id="processing-title">Собираем твои клипы</h2></div><span id="progress-number">0%</span></div><div id="progress-track" class="progress-track" role="progressbar" aria-label="Обработка видео" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div><p id="progress-message" role="status" aria-live="polite">Принимаем видео</p><button id="retry-button" class="secondary-button" type="button" hidden>Проверить статус ещё раз</button></section>
+        <section id="results" class="results-section" aria-labelledby="results-title" hidden><div class="section-heading"><div><p class="eyebrow">МОЖНО ЗАБИРАТЬ</p><h2 id="results-title">Твои клипы</h2></div><span id="results-description"></span></div><div id="clips-grid" class="clips-grid"></div><p class="results-hint">Посмотри клипы перед публикацией: громкая реакция не всегда означает законченный сюжет.</p></section>
+        <footer class="footer"><span>Сделано для моментов, которые хочется пересмотреть.</span><span>cliproom. <span class="footer-year">2026</span></span></footer>
+      </section>
+      <section id="projects-view" hidden><div class="projects-intro"><p class="eyebrow">ТВОЯ БИБЛИОТЕКА</p><h1>Мои проекты<span class="brand-dot">.</span></h1><p class="intro-copy">Записи, из которых уже получилось что-то короткое.</p></div><div id="projects-list"></div></section>
+    </main>
+  </div>
+  <dialog id="guide-dialog" aria-labelledby="guide-title"><div class="dialog-top"><span class="eyebrow">ОТ ЗАПИСИ ДО КЛИПА</span><button class="close-dialog" aria-label="Закрыть">×</button></div><h2 id="guide-title">Три шага.<br>И можно в ленту.</h2><ol class="guide-steps"><li><strong>Загрузи запись</strong><p>Выбери файл на компьютере. Сейчас поддерживается загрузка файла; импорт по ссылке появится позже.</p></li><li><strong>Выбери формат</strong><p>Укажи длину и число клипов. Для короткого видео число клипов уменьшится, чтобы фрагменты не повторялись.</p></li><li><strong>Посмотри и скачай</strong><p>Сервис ищет пики громкости и собирает MP4. Проверь контекст перед публикацией.</p></li></ol><div class="dialog-note">Это первая локальная версия. Распознавание речи, субтитры и поиск по смыслу пока не подключены. Исходник удаляется после обработки; клипы сохраняются на этом компьютере.</div></dialog>
+  <dialog id="plans-dialog" aria-labelledby="plans-title"><div class="dialog-top"><span class="eyebrow">ПОДПИСКА CLIPROOM</span><button class="close-dialog" aria-label="Закрыть">×</button></div><h2 id="plans-title">Больше стримов.<br>Больше моментов.</h2><p class="dialog-copy">Сейчас можно попробовать локальную студию бесплатно. Платные тарифы появятся после запуска сервиса.</p><div class="plans"><article><span class="plan-label">ДОСТУПНО СЕЙЧАС</span><h3>Студия</h3><div class="plan-price">Бесплатно</div><ul><li>Загрузка видео с компьютера</li><li>Подбор по пикам громкости</li><li>Вертикальные и широкие MP4</li><li>До 10 клипов за одну обработку</li></ul><button id="try-studio" class="primary-button">Попробовать студию <span>↗</span></button></article><article class="future-plan"><span class="plan-label">В ПЛАНАХ</span><h3>Подписка</h3><div class="plan-price">Скоро</div><ul><li>Обработка в облаке</li><li>Подбор по смыслу речи</li><li>Автоматические субтитры</li><li>Импорт записей по ссылке</li></ul><p>Стоимость и лимиты ещё не определены. Оплата не подключена.</p></article></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
